@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 2 - Nombre más largo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ejercicio2.css') }}">
+</head>
+<body>
+  <form method="POST">
+    <h2>Formulario de Nombres</h2>
+
+    <label for="nombre1">Nombre 1:</label>
+    <input type="text" id="nombre1" name="nombre1" required>
+
+    <label for="nombre2">Nombre 2:</label>
+    <input type="text" id="nombre2" name="nombre2" required>
+
+    <label for="nombre3">Nombre 3:</label>
+    <input type="text" id="nombre3" name="nombre3" required>
+
+    <button type="submit">Enviar</button>
+
+    {% if nombre_largo %}
+      <div>
+        {% if nombre_largo == 'EMPATE' %}
+          Resultado: EMPATE
+        {% else %}
+          El nombre con mayor cantidad de caracteres es: {{ nombre_largo }}<br>
+          El nombre tiene: {{ numero_largo }} caracteres
+        {% endif %}
+      </div>
+    {% endif %}
+  </form>
+</body>
+</html>
